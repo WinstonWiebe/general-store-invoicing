@@ -1,0 +1,13 @@
+{
+  "name": "tall-timbers-charges",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init:local": "wrangler d1 execute tall-timbers-charges --local --file=schema.sql",
+    "db:init:remote": "wrangler d1 execute tall-timbers-charges --remote --file=schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}
