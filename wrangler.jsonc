@@ -20,7 +20,7 @@
     { "binding": "RECEIPTS", "bucket_name": "tall-timbers-receipts" }
   ],
   "routes": [
-    { "pattern": "charges.talltimbersgeneralstore.com", "custom_domain": true }
+    { "pattern": "invoices.talltimbersgeneralstore.com", "custom_domain": true }
   ],
   "observability": { "enabled": true }
 }

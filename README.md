@@ -16,7 +16,7 @@ A phone-friendly web app for billing property managers when their guests shop at
 | App + API | Worker with static assets | `tall-timbers-charges` |
 | Data (users, managers, charges) | D1 database | `tall-timbers-charges` |
 | Receipt photos | R2 bucket | `tall-timbers-receipts` |
-| Web address | Custom domain | `charges.talltimbersgeneralstore.com` |
+| Web address | Custom domain | `invoices.talltimbersgeneralstore.com` |
 
 - `public/` – the web app (HTML/CSS/JS, installable as a phone app)
 - `src/worker.js` – the API: logins/sessions, managers, charges, receipts, settings, staff accounts
@@ -27,7 +27,7 @@ Passwords are stored as salted PBKDF2-SHA256 hashes. Sessions use an HttpOnly, S
 
 ## Deploying
 
-**Before the first deploy:** `talltimbersgeneralstore.com` must be a site (zone) in the same Cloudflare account. Cloudflare dashboard → *Add a site* → change the nameservers at your registrar to Cloudflare's. If your current website is hosted elsewhere, Cloudflare imports its DNS records, so it keeps working. The app only uses the `charges.` subdomain.
+**Before the first deploy:** `talltimbersgeneralstore.com` must be a site (zone) in the same Cloudflare account. Cloudflare dashboard → *Add a site* → change the nameservers at your registrar to Cloudflare's. If your current website is hosted elsewhere, Cloudflare imports its DNS records, so it keeps working. The app only uses the `invoices.` subdomain.
 
 **Option A – auto-deploy from GitHub (recommended):**
 Cloudflare dashboard → *Workers & Pages* → *Create* → *Import a repository* → pick this repo.
@@ -40,7 +40,7 @@ npx wrangler login
 npx wrangler deploy
 ```
 
-Then open https://charges.talltimbersgeneralstore.com and create the admin account. **Do this right away**: until the admin account exists, whoever opens the site first gets to create it.
+Then open https://invoices.talltimbersgeneralstore.com and create the admin account. **Do this right away**: until the admin account exists, whoever opens the site first gets to create it.
 
 ## Local development
 ```
