@@ -1,5 +1,6 @@
 // Tall Timbers General Store – charges app (Cloudflare Worker)
-// Static files in /public are served by Workers Assets; this handles /api/*.
+// Serves the app (files from /public, bundled at build time) and the /api/*.
+import ASSETS from './assets.generated.js';
 
 const SESSION_COOKIE = '__Host-tt_session';
 const SESSION_DAYS = 30;
@@ -409,6 +410,31 @@ export default {
         return err(500, 'Something went wrong');
       }
     }
-    return env.ASSETS.fetch(req);
+    return serveAsset(req, url);
   },
 };
+
+/* ---------------- static files ---------------- */
+const assetCache = new Map();
+function serveAsset(req, url) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
+  let p = url.pathname === '/' ? '/index.html' : url.pathname;
+  if (!ASSETS[p]) p = '/index.html'; // single-page app fallback
+  let a = assetCache.get(p);
+  if (!a) {
+    const { type, b64 } = ASSETS[p];
+    a = { type, bytes: Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), etag: `"${b64.length.toString(36)}-${b64.slice(-12)}"` };
+    assetCache.set(p, a);
+  }
+  const headers = {
+    'content-type': a.type,
+    etag: a.etag,
+    // Images rarely change; everything else revalidates so updates show up right away.
+    'cache-control': a.type.startsWith('image/') ? 'public, max-age=86400' : 'no-cache',
+    'x-content-type-options': 'nosniff',
+    'referrer-policy': 'same-origin',
+  };
+  if (p === '/index.html') headers['x-frame-options'] = 'DENY';
+  if (req.headers.get('if-none-match') === a.etag) return new Response(null, { status: 304, headers });
+  return new Response(req.method === 'HEAD' ? null : a.bytes, { headers });
+}

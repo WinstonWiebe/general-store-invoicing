@@ -13,12 +13,12 @@ A phone-friendly web app for billing property managers when their guests shop at
 
 | Piece | Cloudflare service | Name |
 |---|---|---|
-| App + API | Worker with static assets | `tall-timbers-charges` |
+| App + API | Worker | `tall-timbers-charges` |
 | Data (users, managers, charges) | D1 database | `tall-timbers-charges` |
 | Receipt photos | R2 bucket | `tall-timbers-receipts` |
 | Web address | Custom domain | `invoices.talltimbersgeneralstore.com` |
 
-- `public/` – the web app (HTML/CSS/JS, installable as a phone app)
+- `public/` – the web app (HTML/CSS/JS, installable as a phone app); bundled into the Worker at build time by `scripts/build-assets.js`
 - `src/worker.js` – the API: logins/sessions, managers, charges, receipts, settings, staff accounts
 - `schema.sql` – database tables (already applied to the production D1 database)
 - `wrangler.jsonc` – Cloudflare config
